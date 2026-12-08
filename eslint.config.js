@@ -7,7 +7,7 @@ import tseslint from 'typescript-eslint';
 
 // Flat config: ESLint recommended + typescript-eslint + eslint-plugin-astro. Formatting is Prettier's job (`pnpm format`).
 export default defineConfig(
-    globalIgnores(['.astro/', 'dist/', 'data/', 'node_modules/', 'playwright-report/', 'test-results/']),
+    globalIgnores(['.agents/', '.claude/', '.codex/', '.astro/', 'dist/', 'data/', 'node_modules/', 'playwright-report/', 'test-results/']),
     js.configs.recommended,
     ...tseslint.configs.recommended,
     ...astro.configs.recommended,
