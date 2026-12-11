@@ -5,11 +5,8 @@ The project's design file (Pencil; its location is named in [CONTEXT.md](../../C
 
 ## Design tokens
 
-- Tokens come from the design and are defined once, in `src/styles/global.css`, in a plain **`@theme`** block under **the same names as the design variables**. They live only there: no `@theme inline`, no `:root` layer of raw values and no `--color-*: initial` resets of Tailwind's defaults. When a design variable changes, the token changes in the same pull request.
-- Tailwind runs through the `@tailwindcss/vite` plugin; there is no `tailwind.config.js` and no legacy `@astrojs/tailwind` integration.
-- **No arbitrary values** for anything a token expresses (`text-[15px]`, `bg-[#1E5B48]`, `rounded-[12px]`). Tailwind cannot block them, so review does. If the design needs a value without a token, add the token.
+- Tokens come from the design and are defined once, in `src/styles/global.css`, under **the same names as the design variables**. They live only there. When a design variable changes, the token changes in the same pull request.
 - Sizes are in **rem**, never px. Type sizes MAY be fluid (`clamp()`) between the design's mobile (390 px) and desktop (1440 px) values, so they need no breakpoint variants.
-- Markup repeated many times per page (rows, list items, icons) uses component classes in `@layer components` instead of long utility strings, to keep the HTML small.
 
 ## Scoped styles
 
@@ -58,7 +55,7 @@ Every reusable design-system component has one component in `src/components/ui/`
 ## Responsive layout
 
 - Build mobile-first. The design's two frames (390 and 1440 px) are the reference widths, and the layout holds between them and beyond 1440 px.
-- Breakpoints come from tokens that match the design's frames, not from Tailwind's defaults.
+- Breakpoints come from tokens that match the design's frames.
 
 ## Third-party scripts
 

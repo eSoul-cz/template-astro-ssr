@@ -1,6 +1,6 @@
 {
     "schema_version": 2,
-    "package_version": "v0.9.0",
+    "package_version": "v0.10.0",
     "layers": [
         "general",
         "framework/astro"
@@ -13,23 +13,23 @@
         },
         "docs/project_guidelines/architecture.md": {
             "block": "architecture",
-            "sha256": "5084420f191bcb03a75c3d31beac2743541dfbee0a65e1260dacebb83f1810fe",
+            "sha256": "2e5ac128d4b134438fe909d3f046791d922024ffd6d5553c05089d2c6c5b7fa9",
             "sources": {
-                "framework/astro/architecture.md": "515f142ecf4392b369519a5a655038f3e7816c842247002932f696dc4d82a5f3"
+                "framework/astro/architecture.md": "9cc9e641ccdce93233f901804e0e5355e0fab6d9764d7bf8376828cb125d6cbb"
             }
         },
         "docs/project_guidelines/code-review.md": {
             "block": "code-review",
-            "sha256": "ab2d7fc84ab2884dbc9106ca297b7cc2c7138042bd64d5013a1ffda3092f7395",
+            "sha256": "31d996e40541563bc927f70fc57af1f154b7e45f9759a68671fd7ddbee39f358",
             "sources": {
-                "general/code-review.md": "45ef58cb71107ea80c6e9781c3f42b74044c997aa9a839f299de0aca3d5ac1df"
+                "general/code-review.md": "cac09491a3bae71300f09b79d3ddc3ceed7e0cf13d108f3ffa732b4b1ea9b01d"
             }
         },
         "docs/project_guidelines/content.md": {
             "block": "content",
-            "sha256": "ca4edb6a89c6b5655b581be1843a7053d3cfca011defbf18720c3169c57a6475",
+            "sha256": "a98c749a093af93ed32c6ade4da5e5c8490a4433562919154fefaca1118b49e7",
             "sources": {
-                "framework/astro/content.md": "bb69d14eed1b2cb98bfbceb110990a37d5cfbee5115f3e4fec85e6219db91cb4"
+                "framework/astro/content.md": "e7b89ce3349811332f9e685200ec528c23f4c3ff5f10f26a19f1d8c0226faf8c"
             }
         },
         "docs/project_guidelines/dependencies.md": {
@@ -41,10 +41,10 @@
         },
         "docs/project_guidelines/deployment.md": {
             "block": "deployment",
-            "sha256": "9c199f8a1d142d3e71f2d304dd444454647058bfe29b6c580f39ce18dbf75ec2",
+            "sha256": "7e3fc901e7740afb4ef2baa6a22bc8c8320a47ad1c2d677c13059a584114c1c3",
             "sources": {
-                "general/deployment.md": "a3854c3907b94602ea4891198084f21903f2bd7ff7b62152bde36d5527db108a",
-                "framework/astro/deployment.md": "b8706772b908b0cdf276352f7efbdf7a3edccdd3e1f67561ccdecb244e720ac0"
+                "general/deployment.md": "50a56bb9cdc3446ae96cbe9a18ba28c5ecfc0ce5e6b352c0ec96f6cf42eb4a40",
+                "framework/astro/deployment.md": "49fbe5504816daea8363456a0263925467b6a14fa8253d2696ca451c18eb02b1"
             }
         },
         "docs/project_guidelines/documentation.md": {
@@ -63,14 +63,14 @@
         },
         "docs/project_guidelines/frontend.md": {
             "block": "frontend",
-            "sha256": "33c77009c1b9acd651d1adf10d4417df241d4ece1aec721b60fd906b795d20b3",
+            "sha256": "58d4ea44e644cfd0015ece79c42530d7b156c59c98b791dca46bb5823a2515e8",
             "sources": {
-                "framework/astro/frontend.md": "2f7b82146eb16fe71c5050703f843513bdd6e4ff07ad20e0e464c43906c12bf4"
+                "framework/astro/frontend.md": "cea3ec45e22674e6cb348b700285369f5d01f09b5e60fe9b87fd98fa595bff1d"
             }
         },
         "docs/project_guidelines/index.md": {
             "block": "index",
-            "sha256": "44d2eea2b73acd674092dc428e56aa37d2d61fffa22f9edb23adeaa8b1350b99"
+            "sha256": "4fe5b6334fade2f49838235bcc025f0962995b9a92346f08bb916842f4d24cca"
         },
         "docs/project_guidelines/public-website.md": {
             "block": "public-website",
@@ -81,38 +81,38 @@
         },
         "docs/project_guidelines/security-and-data.md": {
             "block": "security-and-data",
-            "sha256": "1fe6d50217e9de743a4132f9c1b8810265d1c998eb244c7b59e383227603d9d8",
+            "sha256": "8035556accb24940ce5401618b904330af54671557dc508fe834eaf3d1c0eb0a",
             "sources": {
-                "general/security-and-data.md": "47e7dfb6021cdebf97ecc04990c5a65680046493734fe83e51e836518764e083"
+                "general/security-and-data.md": "46a78e56d903c79b0e79f1a72bde553a1fea75b00002b106b6555a86c53eeb1a"
             }
         },
         "docs/project_guidelines/seo.md": {
             "block": "seo",
-            "sha256": "934ae5f501f3a885b1016cd383f4932866e1f68b9af44d3425fc4224af755742",
+            "sha256": "78c8a1c1577d2f51e3e91641cd53f5e282caa79a3b718d3d48e5b6ae67a1f91d",
             "sources": {
-                "framework/astro/seo.md": "863cb3e7d37ae4db00e6a3e7edd36480d8320ba51ce0a517b8d128dcf7c8d4ce"
+                "framework/astro/seo.md": "f66f0d34077aa8ff308a6190f141fa6f33e1551335dc3f58002f1fef0a54a7db"
             }
         },
         "docs/project_guidelines/testing.md": {
             "block": "testing",
-            "sha256": "a38a14ec9711923361d7081c590de2e34809fbc3b2d4963bec1297248d3e94c7",
+            "sha256": "254283e2e85322eec891c37da6cd46fb9b23aec3d759deb32eabaf49058fdd9a",
             "sources": {
-                "general/testing.md": "816fff945efef9a04a9caf1373e532bcb015c1b7496632dba2d6fc7216e411d6",
+                "general/testing.md": "b61a85fa8d46f50f84f845272a58ae1b24d913d134821b4a9eca9133acafc078",
                 "framework/astro/testing.md": "c0aaf3aae780400941a564cd414e97fe7a19fc1591a4d99ff78b07cbb779508d"
             }
         },
         "docs/project_guidelines/tools.md": {
             "block": "tools",
-            "sha256": "9b18a79e0cd7e38e3e63e1487c571660a77736e9e96c701d23e701bc661bd9be",
+            "sha256": "f1ca5bb60ed577077b00b97b4ad9c7d9c596eb551729e960fe01035f11b6dfd2",
             "sources": {
-                "framework/astro/tools.md": "8fd5c453133fd00367be9dc7342000fefd7f02d8ee40bbfad3ecd74f5d82b1a8"
+                "framework/astro/tools.md": "819221cd4d8f1cf6b6ba7d07f0fc6d92faabe8958f4fd690721498ae5ab31db4"
             }
         },
         "docs/project_guidelines/workflow.md": {
             "block": "workflow",
-            "sha256": "9ae21e4959666b9bc13d653ac1668d9f4833e131b34e501789c510ac9f5c3c30",
+            "sha256": "3630e509c3048d6b0874a0cf7d339edded697850907316fcb94363cebf26c9e6",
             "sources": {
-                "general/workflow.md": "c15581d8178f94efec3749f12f97f13cc966c29ed2c4177d1de6b57999f73188"
+                "general/workflow.md": "912aeb682c11e14232ad2d82fd5a51c85dabbce6fdcd65825a636f54ac3a2415"
             }
         }
     }

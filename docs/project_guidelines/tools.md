@@ -10,13 +10,12 @@ This file lists the tools the project uses and how to run them.
 | Runtime         | Node.js                                                       | 26 (`engines` in `package.json`, `.nvmrc`)        |
 | Package manager | pnpm                                                          | 12 (latest release, `packageManager`)             |
 | Framework       | Astro                                                         | 7 (`package.json` is authoritative)               |
-| Styling         | Tailwind CSS 4 via `@tailwindcss/vite`                        | [frontend.md](frontend.md)                        |
 | Islands         | Vue (React only by an ADR)                                    | [architecture.md](architecture.md#islands)        |
 | Type checks     | `astro check`; plus `vue-tsc --noEmit` when the site has Vue islands | `tsconfig.json` (and the Vue tsconfig)     |
 | Lint            | ESLint flat config (Astro and TypeScript rules, Vue rules only with Vue islands; `@typescript-eslint/no-explicit-any` on) | `eslint.config.js` |
 | Format          | Prettier with the Astro plugin                                | `prettier.config.mjs`                             |
 | Browser tests   | Playwright                                                    | `playwright.config.ts`, `e2e/`                    |
-| Delivery        | static (`deployStaticSite`) or a `FROM scratch` image via Komodo, Jenkins | [deployment.md](deployment.md#delivery-paths) |
+| Delivery        | static (`deployStaticSite`), or the publisher image of a CMS site via Komodo, Jenkins | [deployment.md](deployment.md#delivery-paths) |
 
 `package.json` and `pnpm-lock.yaml` are authoritative for versions. Use the Astro documentation for the installed major (the Astro Docs MCP when available) and check the installed source before concluding that a feature does not exist. Use the pinned pnpm from `packageManager`; where pnpm reads its settings is in [dependencies.md](dependencies.md#pnpm-repositories).
 

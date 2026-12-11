@@ -17,10 +17,10 @@ Layers: `general`, `framework/astro`.
 | [Workflow](workflow.md) | Tasking basics, branch naming, commit convention, repository rules, pull request rules and the path from issue to merge. | `general` |
 | [Public websites](public-website.md) | Rules for any application with public pages that crawlers and AI assistants read - crawling and indexing, sitemap, llms.txt, Markdown versions, the preview gate before launch, redirects from an old site and exceptions. | `general` |
 | [Architecture](architecture.md) | Astro site archetypes, repository layout, layouts, components, Vue islands, progressive enhancement, forms and server code. | `framework/astro` |
-| [Content](content.md) | Where every visible text lives, how content is edited per archetype, i18n dictionaries and the routes module. | `framework/astro` |
+| [Content](content.md) | Where every visible text lives, how content is edited per archetype, the CMS export contract, sites, shared blocks, languages and fallback pages, i18n dictionaries and the routes module. | `framework/astro` |
 | [Tools](tools.md) | Versions, read-only checks, the Jenkins Checks stage and Playwright for an Astro project. | `framework/astro` |
-| [Frontend](frontend.md) | Design tokens, Tailwind, design-to-component map, fonts, images, scoped styles, motion, accessibility. | `framework/astro` |
-| [SEO](seo.md) | Canonical origin, URLs, meta limits, Open Graph, JSON-LD, sitemap and redirects. | `framework/astro` |
+| [Frontend](frontend.md) | Design tokens, design-to-component map, fonts, images, scoped styles, motion, accessibility. | `framework/astro` |
+| [SEO](seo.md) | Canonical origin, URLs, meta limits, Open Graph, JSON-LD, sitemap, several languages (hreflang, x-default, fallback pages) and redirects. | `framework/astro` |
 
 > Local additions go below this managed block. Content outside the block is preserved when the guidelines are synced.
 <!-- esoul-guidelines:end index -->

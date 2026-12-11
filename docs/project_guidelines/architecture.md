@@ -9,8 +9,8 @@ The default is a **static site with a Laravel/Filament CMS** (`C-headless`). `A-
 
 | Archetype    | Status                         | Render mode                              | Content edited by                                         | Forms                                          | Typical stack                                         |
 | ------------ | ------------------------------ | ---------------------------------------- | --------------------------------------------------------- | ---------------------------------------------- | ----------------------------------------------------- |
-| `C-headless` | **default**                    | `output: 'static'`, data fetched at build | The client in the Laravel/Filament CMS (the backend)      | Posted to the CMS backend                      | Astro, Vue islands, a Zod-validated content contract, Laravel + Filament |
-| `A-static`   | allowed, no CMS                | `output: 'static'`                       | Developers or agents through git ([content.md](content.md)) | Posted to a small Laravel backend started from `laravel-cms`, or to a shared form service | Astro, Tailwind, no or few islands                    |
+| `C-headless` | **default**                    | `output: 'static'`, built from the CMS export by the site's publisher on every publish | The client in the Laravel/Filament CMS (the backend)      | Posted to the CMS backend                      | Astro, Vue islands, a Zod-validated content contract, a publisher per site, Laravel + Filament |
+| `A-static`   | allowed, no CMS                | `output: 'static'`                       | Developers or agents through git ([content.md](content.md)) | Posted to a small Laravel backend started from `laravel-cms`, or to a shared form service | Astro, no or few islands                              |
 | `B-admin`    | exception, ADR (template `astro-ssr`) | `output: 'server'` with `@astrojs/node`  | The client in the project's own admin                     | Astro Actions (the Astro server is the backend) | Astro SSR, admin islands, server services, SQLite     |
 | `D-static-api` | exception, ADR (no template) | `output: 'static'` plus a **runtime API on the same origin** | Developers through git ([content.md](content.md)); the backend owns transactional data (cart, accounts) | Posted to the backend API on the same origin | Astro, islands, one API client module, a reverse proxy that routes the backend paths |
 
@@ -19,7 +19,8 @@ Decisions are recorded in the project's decision record. Typical topics: render 
 ## Repository layout
 
 - A site with a backend is a **monorepo with two git submodules**, `frontend` (the Astro site) and `backend` (the Laravel/Filament CMS, or the small form backend of `A-static`). Each submodule is its own repository, so Jenkins builds and deploys each separately ([deployment.md](deployment.md#delivery-paths)).
-- The templates mirror that layout: `astro-cms-frontend` (the `frontend` repository), `laravel-cms` (the `backend` repository) and the thin root template `astro-cms` (README, the contract between the halves, the NGINX and manifest notes, and the step that adds the two repositories as submodules). Each of the three repositories has its own `esoul-guidelines.json`. The forms of the backend live in the `laravel-cms` template, so a no-CMS static site that needs forms (`A-static`) starts its `backend` from `laravel-cms`.
+- The templates mirror that layout: `astro-cms-frontend` (the `frontend` repository, with the site's publisher in `publisher/`), `laravel-cms` (the `backend` repository) and the thin root template `astro-cms` (README, the contract between the halves, the NGINX and manifest notes, and the step that adds the two repositories as submodules). Each of the three repositories has its own `esoul-guidelines.json`. The forms of the backend live in the `laravel-cms` template, so a no-CMS static site that needs forms (`A-static`) starts its `backend` from `laravel-cms`.
+- One backend MAY publish several sites ([deployment.md](deployment.md#sites-and-their-tokens-archetype-c-headless)). They share one `frontend` repository and image, with `SITE_KEY` choosing the site of a build, or each site has a `frontend` repository of its own.
 - The monorepo itself holds the shared documentation and tools and exists for working convenience: nothing is built or deployed from it, and the submodule pointers are updated when a half is released.
 - A change to the contract between the halves ([content.md](content.md#c-headless-edited-in-a-separate-backend)) is a pull request in each repository, linked to each other.
 - A static site that posts to a shared form service has no backend of its own and is a single repository.
@@ -69,7 +70,7 @@ Forms submit to Astro Actions with `accept: "form"`, so a plain `<form method="p
 
 ### Archetype `C-headless`
 
-Forms post to the backend's form endpoint, whose URL is set at build time; the backend owns recipients, SMTP and stored submissions. Without JavaScript a reCAPTCHA-protected form gets no token, so the backend rejects it with the message of the reCAPTCHA rule and the page shows the contact alternative; otherwise the form posts normally and the backend redirects back with a result anchor. The backend lists the site in its allowed origins.
+Forms post to the backend's form endpoint, whose URL is set at build time; the backend owns recipients, SMTP and stored submissions. Without JavaScript a reCAPTCHA-protected form gets no token, so the backend rejects it with the message of the reCAPTCHA rule and the page shows the contact alternative; otherwise the form posts normally and the backend redirects back with a result anchor. The backend resolves the site from the request's `Origin` (the site's URL and other origins in its admin) and records the submission with its site. The form posts the page's language as `locale`, so the backend answers in that language.
 
 ### Archetype `D-static-api`
 
@@ -94,7 +95,7 @@ Forms and interactive features (login, cart, account) call the backend's API on 
 
 ### Archetypes `A-static` and `C-headless`
 
-The site has no server code; everything it shows is produced at build time. Forms are posted to a backend (or, for `A-static`, possibly to a shared form service), which is its own repository ([Repository layout](#repository-layout)). Where the content lives differs: on `C-headless` it is stored in the backend, on `A-static` it is in the site's own repository ([content.md](content.md)).
+The site has no server code; everything it shows is produced at build time. Forms are posted to a backend (or, for `A-static`, possibly to a shared form service), which is its own repository ([Repository layout](#repository-layout)). Where the content lives differs: on `C-headless` it is stored in the backend, on `A-static` it is in the site's own repository ([content.md](content.md)). On `C-headless` the build runs in the site's publisher, a container next to the backend that is not on the request path ([deployment.md](deployment.md#site-with-a-cms-the-publisher)).
 
 ### Archetype `D-static-api`
 

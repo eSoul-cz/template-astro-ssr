@@ -1,4 +1,4 @@
-/* A deliberately plain stylesheet: replace it with the project's design system (Tailwind, see astro/static). */
+/* A deliberately plain stylesheet: replace it with the project's design system. */
 :root {
     --ink: #111827;
     --ink-2: #4b5563;
