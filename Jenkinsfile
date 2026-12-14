@@ -11,9 +11,11 @@
 // `security.allowedDomains`; the checks get the same value through `env`, so `pnpm verify` compares the same domain.
 //
 // Adopting the template: set `image` (lowercase letters, digits, `_`, `.`, `-`; pushed to the `registry` namespace), `stack` (the
-// Komodo stack deployed after the push; drop it and nothing is deployed) and the public origin in both places below. One origin and
-// one set of tags per job: a second environment with its own domain is a second job, because the origin is baked into the image.
-// Credentials (Jenkins): `scaleway_secret_key`, `komodo_deploy_api_key`, `komodo_deploy_api_secret`.
+// Komodo stack deployed after the push; drop it and nothing is deployed), `komodoCredentialsId` and the public origin in both places
+// below. One origin and one set of tags per job: a second environment with its own domain is a second job, because the origin is baked
+// into the image.
+// Credentials (Jenkins): `scaleway_secret_key`, and the job's own Komodo key `komodo-deploy-<repository>` in the job's folder (Username
+// with password: the API key and secret of a non-admin Komodo service user `jenkins-<repository>` that may only Execute this stack).
 //
 // The Playwright specs (`pnpm test:e2e`, every spec starts its own server) are not part of the pipeline: the step runs them only in a
 // pinned Playwright image (`checks: [smoke: [enabled: true, image: '<image>']]`, the version of `@playwright/test` in package.json),
@@ -24,6 +26,7 @@ astroPipeline(
     mode: 'image',
     image: 'replace-with-app-name',
     stack: 'replace-with-komodo-stack',
+    komodoCredentialsId: 'komodo-deploy-replace-with-repository',
     nodeImage: 'node:26',
     env: [
         // Public origin of the application: the checks verify the build against it.
