@@ -89,16 +89,17 @@ All settings are environment variables ([`.env.example`](.env.example) lists the
 (`src/server/Settings.ts`) when the migrations run and when the server starts, so an invalid value exits non-zero with a message that
 names the variable, before anything listens.
 
-| Variable                                     | Meaning                                                                                           |
-| -------------------------------------------- | ------------------------------------------------------------------------------------------------- |
-| `SITE_URL`                                   | Public origin (https in production). **Also a build argument**, see _allowed domains_ below       |
-| `HOST`, `PORT`                               | Where the server listens (the image sets `0.0.0.0` and `4321`, the port of the `node-http` shape) |
-| `DATA_DIR`                                   | Directory with `app.db`; `/app/data` in the image                                                 |
-| `SESSION_SECRET`                             | Required, 32+ characters. Keys the stored session ids and the login throttle                      |
-| `SESSION_TTL_DAYS`                           | Session lifetime, default 30                                                                      |
-| `LOGIN_MAX_ATTEMPTS`, `LOGIN_WINDOW_MINUTES` | Login limit per client address and account, default 5 per 15 minutes                              |
-| `PUBLIC_NOINDEX`                             | `true` on staging: every page `noindex`, `robots.txt` disallows everything, the sitemap is empty  |
-| `CLIENT_COPY_DIR`                            | Docker only, optional: copy `dist/client` there on every start (see _Deployment_)                 |
+| Variable                                           | Meaning                                                                                                                                              |
+| -------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `SITE_URL`                                         | Public origin (https in production). **Also a build argument**, see _allowed domains_ below                                                          |
+| `HOST`, `PORT`                                     | Where the server listens (the image sets `0.0.0.0` and `4321`, the port of the `node-http` shape)                                                    |
+| `DATA_DIR`                                         | Directory with `app.db`; `/app/data` in the image                                                                                                    |
+| `SESSION_SECRET`                                   | Required, 32+ characters. Keys the stored session ids and the login throttle                                                                         |
+| `SESSION_TTL_DAYS`                                 | Session lifetime, default 30                                                                                                                         |
+| `LOGIN_MAX_ATTEMPTS`, `LOGIN_WINDOW_MINUTES`       | Login limit per client address and account, default 5 per 15 minutes                                                                                 |
+| `PUBLIC_NOINDEX`                                   | `true` on staging: every page `noindex`, `robots.txt` disallows everything, the sitemap is empty                                                     |
+| `CLIENT_COPY_DIR`                                  | Docker only, optional: copy `dist/client` there on every start (see _Deployment_)                                                                    |
+| `OTEL_EXPORTER_OTLP_ENDPOINT`, `OTEL_SERVICE_NAME` | Optional OpenTelemetry (see _Deployment_), read by the SDK and not by `Settings.ts`: the OTLP collector and the service's name. Empty endpoint = off |
 
 A new variable goes to `Settings.ts` (the schema and the `Settings` type), to `.env.example` and to the deploy notes of the pull
 request, so that devops add it to the stack before the deploy.
@@ -228,8 +229,14 @@ bind-mounted at `/app/data`, and the host NGINX proxies to it.
 - `HEALTHCHECK` requests `/healthz` with Node (no curl in the image).
 - **Graceful stop.** `@astrojs/node` does not handle stop signals (its `standalone.js` only listens), so `src/server/start.ts` switches
   the adapter's autostart off (`ASTRO_NODE_AUTOSTART=disabled`), starts the server itself and on `SIGTERM`/`SIGINT` stops accepting,
-  lets in-flight requests finish (idle connections are closed at once, the rest after 8 s), closes the database and exits **0**
-  (`e2e/app.spec.ts` checks the exit code; `docker stop` returns within a second on an idle container).
+  lets in-flight requests finish (idle connections are closed at once, the rest after 8 s), closes the database, sends the last
+  telemetry (1.5 s at most) and exits **0** (`e2e/app.spec.ts` checks the exit code; `docker stop` returns within a second on an idle
+  container).
+- **OpenTelemetry.** With `OTEL_EXPORTER_OTLP_ENDPOINT` set (on esoul-staging `http://host.docker.internal:4318`, with
+  `OTEL_SERVICE_NAME` the stack's name), `src/server/telemetry.ts` starts the Node SDK before the server loads: traces of the requests,
+  named by their route (`GET /admin/[...path]`, set in `src/middleware.ts`), of the outgoing `fetch` calls, and HTTP and Node runtime
+  metrics, sent over OTLP/HTTP. The container's health check is not traced. Without the endpoint, or with `OTEL_SDK_DISABLED=true`,
+  nothing of the SDK is loaded (dev, tests).
 - **Settings are validated before the server listens**; an invalid setting exits the container. Migrations run next and a failing
   migration is logged and does not stop it ([Migrations and seeds](#migrations-and-seeds)). The start does not seed.
 - **Client files.** The deploy hook of the stack copies `/app/dist/client` out of the image into `./client` for NGINX
@@ -279,9 +286,9 @@ database are never routed, `/healthz` MAY be public.
 ```
 astro.config.mjs        adapter, CSP, allowed domains, body limits
 src/server/             plain Node TypeScript, no astro:* imports: Settings, Database, Migrator, Seeds, Auth, Sessions,
-                        LoginThrottle, Password, Redirects, redirect-input, runtime (+ start.ts, migrate.ts, seed.ts, admin-create.ts scripts)
+                        LoginThrottle, Password, Redirects, redirect-input, runtime, telemetry (+ start.ts, migrate.ts, seed.ts, admin-create.ts scripts)
 src/server/migrations/  numbered migrations and their index      src/server/seeds/  run-once seeds and their index
-src/middleware.ts       headers, body limit, session lookup, admin guard, redirects of old addresses
+src/middleware.ts       headers, body limit, session lookup, admin guard, redirects of old addresses, the request span's route
 src/actions/            login, logout, redirects                             src/lib/  routes, session cookie helpers (use astro:*)
 src/pages/              pages, endpoints (healthz, robots.txt, sitemap.xml, llms.txt)
 tests/                  Vitest                                    e2e/      Playwright (starts the built server itself)

@@ -2,6 +2,8 @@
 # (`ERR_PNPM_IGNORED_BUILDS`) until it is listed here (`pnpm approve-builds`).
 allowBuilds:
     esbuild: true
+    # The OpenTelemetry exporters' protobufjs: its install script only prints a notice, nothing is built.
+    protobufjs: false
 # Supply chain: pnpm only takes package versions that are at least one day old (value in minutes).
 # An urgent security fix can bypass it with `minimumReleaseAgeExclude: ['<package>@<version>']` and a comment naming the reason.
 minimumReleaseAge: 1440
@@ -11,3 +13,13 @@ minimumReleaseAge: 1440
 #     - GHSA-xxxx-xxxx-xxxx # reason; review again on YYYY-MM-DD
 auditConfig:
     ignoreGhsas: []
+# css-what < 8.1.0 has advisories (GHSA-2xp8-p559-r942, GHSA-4x64-245j-54h4, GHSA-9j36-46c5-8qff) and is only pulled in by
+# astro > svgo > css-select. With the override `pnpm why css-what` always shows 8.1, so check without it: remove it,
+# `pnpm install`; once `pnpm why css-what` lists nothing below 8.1.0, leave it out.
+# domutils <= 4.0.2 has high advisories (GHSA-42h4-gpjh-8xhf, GHSA-67qx-9g9r-35qr and others), and css-select (astro > svgo)
+# still depends on domutils 3. svgo passes its own adapter to css-select, so domutils only has to load. With the override
+# in place `pnpm why domutils` always shows 4, so check without it: remove the override, `pnpm install`; once
+# `pnpm why domutils` lists no 3.x and `pnpm audit` is clean, leave it out.
+overrides:
+    css-what: ^8.1.0
+    domutils@3: ^4.1.0

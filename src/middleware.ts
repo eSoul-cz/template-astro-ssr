@@ -1,3 +1,5 @@
+import { context as otelContext } from '@opentelemetry/api';
+import { getRPCMetadata, RPCType } from '@opentelemetry/core';
 import type { APIContext, MiddlewareNext } from 'astro';
 import { defineMiddleware } from 'astro:middleware';
 import { adminPath, loginPath, sessionAdmin } from './lib/session.ts';
@@ -99,6 +101,9 @@ async function guard(context: APIContext, next: MiddlewareNext): Promise<Respons
 }
 
 export const onRequest = defineMiddleware(async (context, next) => {
+    // With telemetry on, the request's span and metrics carry the route (`GET /admin/[...path]`), not the address.
+    const request = getRPCMetadata(otelContext.active());
+    if (request?.type === RPCType.HTTP) request.route = context.routePattern;
     // A page with `prerender = true` is rendered once at build time, without a request (no cookies, no body): nothing to
     // guard there. The adapter serves such files without this middleware, so they get their headers from the web server.
     const response = context.isPrerendered ? await next() : (refuseLargeBody(context.request) ?? (await guard(context, next)));
