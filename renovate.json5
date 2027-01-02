@@ -27,28 +27,19 @@
       ],
     },
     {
-      // @playwright/test and the Playwright image of the browser tests in the Jenkinsfile (customManagers) move
-      // together, in a PR of their own, so a Playwright update that breaks the browser tests does not hold back the
-      // weekly batch. Last among the rules: it also takes @playwright/test out of the global config's non-major group.
+      // @playwright/test moves in a PR of its own: the pipelines do not run the browser tests, so run them locally on
+      // its branch (`pnpm exec playwright install`, then the tests) before the merge, without holding back the weekly
+      // batch. Last among the rules: it also takes @playwright/test out of the global config's non-major group.
       matchPackageNames: ['@playwright/test'],
       groupName: 'Playwright',
     },
   ],
   customManagers: [
     {
-      // The Playwright image in the Jenkinsfile ('mcr.microsoft.com/playwright:v1.65.1-noble') must carry the version
-      // of @playwright/test: Renovate updates it as that npm package, to the same version.
-      customType: 'regex',
-      managerFilePatterns: ['/(^|/)Jenkinsfile$/'],
-      matchStrings: ["'mcr\\.microsoft\\.com/playwright:v(?<currentValue>[0-9.]+)-[a-z]+'"],
-      depNameTemplate: '@playwright/test',
-      datasourceTemplate: 'npm',
-    },
-    {
-      // The pnpm that the Dockerfiles and the Jenkinsfile install must be the one of "packageManager" in package.json:
+      // The pnpm that the Dockerfiles install must be the one of "packageManager" in package.json:
       // Renovate updates them as the same npm package, in the same PR.
       customType: 'regex',
-      managerFilePatterns: ['/(^|/)Jenkinsfile$/', '/(^|/)Dockerfile[^/]*$/'],
+      managerFilePatterns: ['/(^|/)Dockerfile[^/]*$/'],
       matchStrings: ['pnpm@(?<currentValue>\\d+\\.\\d+\\.\\d+)', 'PNPM_VERSION=(?<currentValue>\\d+\\.\\d+\\.\\d+)'],
       depNameTemplate: 'pnpm',
       datasourceTemplate: 'npm',

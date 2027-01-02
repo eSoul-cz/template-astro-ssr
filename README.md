@@ -46,9 +46,9 @@ pnpm dev                                   # http://localhost:4321, admin at /ad
 | `pnpm test:e2e`                | Playwright against the built server (`pnpm build` first); every spec file starts its own server              |
 
 The read-only checks, in the order Jenkins runs them: `pnpm audit`, `pnpm eslint`, `pnpm format:check`, `pnpm check`, `pnpm test`,
-`pnpm build`, `pnpm verify`; `pnpm test:e2e` runs locally (`pnpm build` first), the pipeline runs it only in a pinned Playwright image
-(see the `Jenkinsfile`). `pnpm audit` ignores only the advisories listed with a reason and a review date in
-`pnpm-workspace.yaml`, next to `minimumReleaseAge` and the `allowBuilds` list.
+`pnpm build`, `pnpm verify`. `pnpm test:e2e` is not part of the pipeline: run it locally before the review (`pnpm build` first).
+`pnpm audit` ignores only the advisories listed with a reason and a review date in `pnpm-workspace.yaml`, next to
+`minimumReleaseAge` and the `allowBuilds` list.
 
 ## Guidelines
 

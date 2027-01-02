@@ -17,9 +17,8 @@
 // Credentials (Jenkins): `scaleway_secret_key`, and the job's own Komodo key `komodo-deploy-<repository>` in the job's folder (Username
 // with password: the API key and secret of a non-admin Komodo service user `jenkins-<repository>` that may only Execute this stack).
 //
-// The Playwright specs (`pnpm test:e2e`, every spec starts its own server) are not part of the pipeline: the step runs them only in a
-// pinned Playwright image (`checks: [smoke: [enabled: true, image: '<image>']]`, the version of `@playwright/test` in package.json),
-// and that image has to run the Node of this template (see `.nvmrc`); run them locally with `pnpm build && pnpm test:e2e`.
+// The browser specs are not part of the pipeline: run them locally before the review (`pnpm build && pnpm test:e2e`, the Playwright
+// specs of `e2e/`, each of which starts its own server), not in Jenkins.
 @Library(['dockerHelpers', 'testing', 'deploy', 'pipelines']) _
 
 astroPipeline(
